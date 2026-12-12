@@ -1,0 +1,11 @@
+
+What is the extension of Python files?|.py
+Which keyword is used to define a function in Python?|def
+Which function is used to display output?|print
+Which data type stores True or False?|bool
+Which symbol is used for comments in Python?|#
+Which loop is used to iterate over a sequence?|for
+Which function returns the length of a list?|len
+Which data structure stores key-value pairs?|dictionary
+Which keyword is used for conditional statements?|if
+Which module is used to generate random values?|random
