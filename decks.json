@@ -1,0 +1,61 @@
+
+{
+  "decks": [
+    {
+      "name": "Python",
+      "questions": [
+        {
+          "text": "Which keyword is used to define a function?",
+          "answer": "B",
+          "choices": ["class", "def", "function", "method"]
+        },
+        {
+          "text": "Which function displays output?",
+          "answer": "print"
+        },
+        {
+          "text": "Which data type stores True or False?",
+          "answer": "bool",
+          "choices": ["int", "str", "bool", "float"]
+        },
+        {
+          "text": "Which symbol is used for comments?",
+          "answer": "#"
+        }
+      ]
+    },
+    {
+      "name": "DBMS",
+      "questions": [
+        {
+          "text": "What does DBMS stand for?",
+          "answer": "A",
+          "choices": [
+            "Database Management System",
+            "Data Backup Management System",
+            "Database Machine System",
+            "Data Base Memory System"
+          ]
+        },
+        {
+          "text": "Which SQL command retrieves data?",
+          "answer": "SELECT"
+        },
+        {
+          "text": "Which key uniquely identifies a record?",
+          "answer": "B",
+          "choices": [
+            "Foreign Key",
+            "Primary Key",
+            "Candidate Key",
+            "Alternate Key"
+          ]
+        },
+        {
+          "text": "What does SQL stand for?",
+          "answer": "Structured Query Language"
+        }
+      ]
+    }
+  ]
+}
