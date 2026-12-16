@@ -63,3 +63,25 @@ def save_result(result):
 def get_player_stats(player):
     progress = load_progress()
     return progress.get(player, {})
+
+
+def save_online_deck(deck_name, questions):
+    data = {"decks": load_decks()}
+
+    # Check whether the deck name already exists
+    for deck in data["decks"]:
+        if deck["name"].lower() == deck_name.lower():
+            print("A deck with this name already exists.")
+            return False
+
+    # Add the new online deck
+    data["decks"].append({
+        "name": deck_name,
+        "questions": questions
+    })
+
+    with open(DECK_FILE, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4)
+
+    print("Online questions saved successfully!")
+    return True

@@ -76,3 +76,39 @@ that allows users to play quizzes from different subject decks.
 3. Enter your name.
 4. Choose a quiz deck.
 5. Play and check your statistics.
+
+
+## Week 3 - Import Questions from a Free API
+
+### Overview
+Integrated the Open Trivia Database (OpenTDB) API into QuizCraft to fetch online multiple-choice questions.
+
+### Features
+- Fetches 5–10 questions from OpenTDB.
+- Supports Easy, Medium, and Hard difficulty.
+- Displays four shuffled answer choices.
+- Decodes HTML entities in questions and answers.
+- Handles API errors, connection errors, and timeouts.
+- Saves online quiz results in player progress.
+- Allows users to save online questions as new local decks.
+- Saved decks remain available after restarting the application.
+
+### Technologies Used
+- Python
+- Requests Library
+- REST API
+- JSON
+- Open Trivia Database API
+
+### Installation
+Install the required library:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the Application
+
+```bash
+python main.py
+```

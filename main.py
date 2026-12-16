@@ -1,6 +1,7 @@
 
 from models import Deck, QuizSession
-from storage import load_decks, save_result, get_player_stats
+from storage import load_decks, save_result, get_player_stats, save_online_deck
+from api import fetch_questions
 
 
 def show_menu():
@@ -8,7 +9,8 @@ def show_menu():
     print("1. Choose Deck")
     print("2. Play Quiz")
     print("3. View My Stats")
-    print("4. Quit")
+    print("4. Online Quiz")
+    print("5. Quit")
     print("===============================")
 
 
@@ -32,7 +34,7 @@ def main():
     while True:
         show_menu()
 
-        choice = input("Enter your choice (1-4): ").strip()
+        choice = input("Enter your choice (1-5): ").strip()
 
         # Choose a deck
         if choice == "1":
@@ -53,7 +55,7 @@ def main():
             except ValueError:
                 print("Please enter a valid number.")
 
-        # Play quiz
+        # Play local quiz
         elif choice == "2":
             if selected_deck is None:
                 print("Please choose a deck first.")
@@ -83,8 +85,65 @@ def main():
                         f'{data["best_score"]:.2f}%'
                     )
 
-        # Quit
+        # Online quiz
         elif choice == "4":
+            try:
+                amount = int(input("Enter number of questions (5-10): "))
+
+                if not 5 <= amount <= 10:
+                    print("Please enter a number between 5 and 10.")
+                    continue
+
+            except ValueError:
+                print("Please enter a valid number.")
+                continue
+
+            difficulty = input(
+                "Choose difficulty (easy/medium/hard): "
+            ).strip().lower()
+
+            if difficulty not in ["easy", "medium", "hard"]:
+                print("Invalid difficulty. Please try again.")
+                continue
+
+            print("\nFetching questions from Open Trivia Database...")
+
+            online_questions = fetch_questions(amount, difficulty)
+
+            if not online_questions:
+                print("Online quiz unavailable.")
+                print("You can continue using your local quiz decks.")
+                continue
+
+            online_deck = Deck("Online Quiz", online_questions)
+
+            session = QuizSession(online_deck, player_name)
+            result = session.run()
+
+            save_result(result)
+            print("Your online quiz progress has been saved!")
+
+            # Save online questions as a local deck
+            save_choice = input(
+                "\nDo you want to save these questions as a new deck? (yes/no): "
+            ).strip().lower()
+
+            if save_choice == "yes":
+                deck_name = input("Enter a name for this deck: ").strip()
+
+                if deck_name:
+                    saved = save_online_deck(
+                        deck_name,
+                        online_questions
+                    )
+
+                    if saved:
+                        decks.append(Deck(deck_name, online_questions))
+                else:
+                    print("Deck name cannot be empty.")
+
+        # Quit
+        elif choice == "5":
             print("Thank you for using QuizCraft!")
             break
 
