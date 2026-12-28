@@ -10,10 +10,11 @@ class Question:
         self.choices = choices or []
 
     def check(self, answer):
-        user_answer = answer.strip().lower()
-        correct_answer = self.answer.strip().lower()
+    
+    user_answer = " ".join(answer.split()).casefold()
+    correct_answer = " ".join(self.answer.split()).casefold()
 
-        return user_answer == correct_answer
+    return user_answer == correct_answer
 
 
 class Deck:
