@@ -1,114 +1,160 @@
+# QuizCraft – Flashcard & Quiz Trainer
 
-# QuizCraft - Terminal Quiz Game
+QuizCraft is a Python-based quiz application developed as part of my **SkillMe Remote Python Internship**. It helps users practice quizzes through a terminal-based application and a web-based interface built using Flask.
 
-## About
-QuizCraft is a beginner-level Python quiz application
-that reads questions from a text file and checks user answers.
+## 🚀 Features
 
-## Features
-- Loads questions from questions.txt
-- Random question order
-- Checks answers
-- Displays final score and percentage
-- Reviews incorrect answers
-- Play again option
+### Week 1 – Terminal Quiz
+- Load questions from a text file.
+- Shuffle questions randomly.
+- Calculate quiz scores.
+- Review incorrect answers.
+- Replay the quiz.
 
-## Technologies Used
+### Week 2 – Classes, Decks and Saved Progress
+- Create and manage quiz decks.
+- Use Python classes for questions, decks and quiz sessions.
+- Save quiz progress using JSON.
+- Track attempts and best scores.
+
+### Week 3 – Open Trivia Database API Integration
+- Fetch multiple-choice questions from the Open Trivia Database API.
+- Select quiz difficulty.
+- Shuffle answer options.
+- Handle API errors and connection issues.
+- Save online questions as local quiz decks.
+
+### Week 4 – Web Quiz with Flask and Testing
+- Developed a browser-based quiz application using Flask.
+- Display one question at a time.
+- Manage quiz sessions using Flask sessions.
+- Display final quiz scores and percentages.
+- Review incorrect answers with correct answers.
+- Save quiz results in `progress.json`.
+- Track player attempts and best scores.
+- Added responsive CSS styling.
+- Implemented automated testing using pytest.
+
+## 🛠️ Technologies Used
+
 - Python
-- File Handling
-- Functions
-- Lists and Dictionaries
-- Loops and Conditional Statements
-- Random Module
-
-## How to Run
-
-1. Download or clone this repository.
-2. Open the project folder.
-3. Run the command:
-
-   python quiz.py
-
-## Project Structure
-
-QuizCraft/
-  quiz.py
-  questions.txt
-  README.md
-
-
-# QuizCraft - Python Quiz Application
-
-## About
-QuizCraft is a Python-based terminal quiz application
-that allows users to play quizzes from different subject decks.
-
-## Week 2 Features
-- Multiple quiz decks
-- Object-oriented programming
-- Question, Deck and QuizSession classes
-- Multiple-choice questions
-- Typed-answer questions
-- JSON-based progress storage
-- Separate player statistics
-- Attempts and best score tracking
-
-## Technologies
-- Python
-- OOP
+- Flask
+- HTML
+- CSS
 - JSON
-- File Handling
-- Random Module
-
-## Project Files
-- main.py
-- models.py
-- storage.py
-- decks.json
-- progress.json (automatically created)
-
-## How to Run
-1. Open the project folder.
-2. Run:
-
-   python main.py
-
-3. Enter your name.
-4. Choose a quiz deck.
-5. Play and check your statistics.
-
-
-## Week 3 - Import Questions from a Free API
-
-### Overview
-Integrated the Open Trivia Database (OpenTDB) API into QuizCraft to fetch online multiple-choice questions.
-
-### Features
-- Fetches 5–10 questions from OpenTDB.
-- Supports Easy, Medium, and Hard difficulty.
-- Displays four shuffled answer choices.
-- Decodes HTML entities in questions and answers.
-- Handles API errors, connection errors, and timeouts.
-- Saves online quiz results in player progress.
-- Allows users to save online questions as new local decks.
-- Saved decks remain available after restarting the application.
-
-### Technologies Used
-- Python
-- Requests Library
-- REST API
-- JSON
+- Requests
+- Pytest
 - Open Trivia Database API
 
-### Installation
-Install the required library:
+## 📁 Project Structure
+
+```text
+QuizCraft/
+│
+├── app.py
+├── main.py
+├── models.py
+├── storage.py
+├── api.py
+├── quiz.py
+├── test_api.py
+├── test_week4.py
+├── questions.txt
+├── decks.json
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── templates/
+│   ├── home.html
+│   ├── online.html
+│   ├── play.html
+│   ├── results.html
+│   └── stats.html
+│
+└── static/
+    └── style.css
+```
+
+## ⚙️ Installation and Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/jamadarsaniya03/QuizCraft.git
+```
+
+Open the project folder:
+
+```bash
+cd QuizCraft
+```
+
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run the Application
+## ▶️ Run the Application
+
+### Flask Web Application
+
+```bash
+python -m flask --app app run
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000/
+```
+
+### Terminal-Based Quiz
 
 ```bash
 python main.py
 ```
+
+## 🧪 Run Tests
+
+Execute the following command:
+
+```bash
+python -m pytest -v
+```
+
+### Test Results
+
+**4 Tests Passed Successfully**
+
+1. Answer checking with extra spaces and different cases.
+2. Multiple-choice answer checking.
+3. Quiz deck loading.
+4. API question conversion using sample JSON data.
+
+## 📸 Screenshots
+
+Add screenshots of the following pages:
+
+- Home Page
+- Online Quiz Page
+- Quiz Question Page
+- Results Page
+- Statistics Page
+
+## 🎓 Internship
+
+**Internship:** SkillMe Remote Python Internship
+
+**Project:** QuizCraft – Flashcard & Quiz Trainer
+
+**Developer:** Saniya Naushad Jamadar
+
+## 🔗 GitHub Repository
+
+https://github.com/jamadarsaniya03/QuizCraft
+
+---
+
+*This project demonstrates my learning and practical implementation of Python programming, object-oriented programming, API integration, Flask web development, and software testing.*
