@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizCraft - Statistics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Statistics</h1>
+        <p>View player attempts and best scores.</p>
+
+        {% if progress %}
+            {% for player, decks in progress.items() %}
+                <div class="card">
+                    <h2>{{ player }}</h2>
+
+                    {% for deck_name, stats in decks.items() %}
+                        <div class="stats-item">
+                            <h3>{{ deck_name }}</h3>
+                            <p><strong>Total Attempts:</strong> {{ stats.attempts }}</p>
+                            <p><strong>Best Score:</strong> {{ stats.best_score }}%</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p>No quiz statistics available yet.</p>
+            </div>
+        {% endif %}
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</body>
+</html>

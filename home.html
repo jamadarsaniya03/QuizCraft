@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizCraft - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>QuizCraft</h1>
+        <p>Welcome! Choose a quiz deck and test your knowledge.</p>
+
+        <h2>Available Quiz Decks</h2>
+
+        {% if decks %}
+            {% for deck in decks %}
+                <div class="card">
+                    <h3>{{ deck.name }}</h3>
+
+                    <form action="{{ url_for('start_quiz', deck_name=deck.name) }}" method="POST">
+                        <label>Your Name:</label>
+                        <input type="text" name="player" placeholder="Enter your name">
+
+                        <button type="submit">Start Quiz</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No quiz decks available.</p>
+        {% endif %}
+
+        <div class="links">
+            <a href="{{ url_for('online_quiz') }}">Take Online Quiz</a>
+            <a href="{{ url_for('stats') }}">View Statistics</a>
+        </div>
+    </div>
+</body>
+</html>

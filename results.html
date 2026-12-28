@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizCraft - Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Completed!</h1>
+
+        <div class="card result-card">
+            <h2>Quiz Results</h2>
+
+            <p><strong>Player:</strong> {{ player }}</p>
+            <p><strong>Quiz:</strong> {{ deck }}</p>
+            <p><strong>Score:</strong> {{ score }} / {{ total }}</p>
+            <p><strong>Percentage:</strong> {{ percentage }}%</p>
+
+            {% if percentage >= 80 %}
+                <h3 class="success">Excellent Work!</h3>
+            {% elif percentage >= 50 %}
+                <h3 class="success">Good Job!</h3>
+            {% else %}
+                <h3 class="error">Keep Practicing!</h3>
+            {% endif %}
+        </div>
+
+        {% if wrong_answers %}
+            <div class="card">
+                <h2>Review Your Mistakes</h2>
+
+                {% for item in wrong_answers %}
+                    <div class="wrong-answer">
+                        <p><strong>Question:</strong> {{ item.question }}</p>
+                        <p><strong>Your Answer:</strong> {{ item.your_answer }}</p>
+                        <p><strong>Correct Answer:</strong> {{ item.correct_answer }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="success">You answered all questions correctly!</p>
+        {% endif %}
+
+        <div class="links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('stats') }}">View Statistics</a>
+        </div>
+    </div>
+</body>
+</html>
