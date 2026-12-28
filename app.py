@@ -1,6 +1,5 @@
 
 from flask import Flask, render_template, request, redirect, url_for, session
-from models import Deck
 from storage import load_decks, save_result, load_progress
 from api import fetch_questions
 from datetime import datetime
@@ -9,49 +8,47 @@ app = Flask(__name__)
 app.secret_key = "quizcraft-week4-secret-key"
 
 
-def get_deck_data():
-    """Load all available quiz decks."""
-    return load_decks()
-
-
 @app.route("/")
 def home():
-    """Display available quiz decks."""
-    decks = get_deck_data()
+    decks = load_decks()
     return render_template("home.html", decks=decks)
 
 
 @app.route("/start/<deck_name>", methods=["POST"])
 def start_quiz(deck_name):
-    """Start a quiz and initialize its session."""
-    decks = get_deck_data()
+    decks = load_decks()
 
-    selected = next(
+    selected_deck = next(
         (deck for deck in decks if deck["name"] == deck_name),
         None
     )
 
-    if selected is None:
+    if selected_deck is None:
+        return redirect(url_for("home"))
+
+    questions = selected_deck["questions"]
+
+    if not questions:
         return redirect(url_for("home"))
 
     session.clear()
     session["player"] = request.form.get("player", "").strip() or "Guest"
-    session["deck"] = selected["name"]
-    session["questions"] = selected["questions"]
+    session["deck"] = selected_deck["name"]
+    session["questions"] = questions
     session["current"] = 0
     session["score"] = 0
     session["wrong_answers"] = []
+    session["saved"] = False
 
     return redirect(url_for("play"))
 
 
 @app.route("/online", methods=["GET", "POST"])
 def online_quiz():
-    """Fetch questions from the Open Trivia Database."""
     if request.method == "POST":
         try:
             amount = int(request.form.get("amount", 5))
-        except ValueError:
+        except (ValueError, TypeError):
             amount = 5
 
         amount = max(5, min(amount, 10))
@@ -72,6 +69,7 @@ def online_quiz():
         session["current"] = 0
         session["score"] = 0
         session["wrong_answers"] = []
+        session["saved"] = False
 
         return redirect(url_for("play"))
 
@@ -80,7 +78,6 @@ def online_quiz():
 
 @app.route("/play", methods=["GET", "POST"])
 def play():
-    """Display and process one question at a time."""
     questions = session.get("questions")
 
     if not questions:
@@ -88,23 +85,25 @@ def play():
 
     current = session.get("current", 0)
 
-    if request.method == "POST":
-        if current >= len(questions):
-            return redirect(url_for("results"))
+    if current >= len(questions):
+        return redirect(url_for("results"))
 
+    if request.method == "POST":
         user_answer = request.form.get("answer", "").strip()
         question = questions[current]
-
         correct_answer = question["answer"]
 
-        if user_answer.casefold() == correct_answer.strip().casefold():
+        if " ".join(user_answer.split()).casefold() == \
+                " ".join(correct_answer.split()).casefold():
             session["score"] = session.get("score", 0) + 1
         else:
-            session["wrong_answers"] = session.get("wrong_answers", []) + [{
+            wrong_answers = session.get("wrong_answers", [])
+            wrong_answers.append({
                 "question": question["text"],
                 "your_answer": user_answer,
                 "correct_answer": correct_answer
-            }]
+            })
+            session["wrong_answers"] = wrong_answers
 
         session["current"] = current + 1
 
@@ -123,43 +122,35 @@ def play():
 
 @app.route("/results")
 def results():
-    """Display final score and save quiz progress once."""
     questions = session.get("questions")
 
     if not questions:
         return redirect(url_for("home"))
 
-    if session.get("saved", False):
-        return render_template(
-            "results.html",
-            player=session["player"],
-            deck=session["deck"],
-            score=session["score"],
-            total=len(questions),
-            percentage=round(session["score"] / len(questions) * 100, 2),
-            wrong_answers=session.get("wrong_answers", [])
-        )
+    if session.get("current", 0) < len(questions):
+        return redirect(url_for("play"))
 
     score = session.get("score", 0)
     total = len(questions)
-    percentage = round(score / total * 100, 2)
+    percentage = round((score / total) * 100, 2)
 
-    result = {
-        "player": session.get("player", "Guest"),
-        "deck": session.get("deck", "Quiz"),
-        "score": score,
-        "total": total,
-        "percentage": percentage,
-        "date": datetime.now().isoformat()
-    }
+    if not session.get("saved", False):
+        result = {
+            "player": session.get("player", "Guest"),
+            "deck": session.get("deck", "Quiz"),
+            "score": score,
+            "total": total,
+            "percentage": percentage,
+            "date": datetime.now().isoformat()
+        }
 
-    save_result(result)
-    session["saved"] = True
+        save_result(result)
+        session["saved"] = True
 
     return render_template(
         "results.html",
-        player=result["player"],
-        deck=result["deck"],
+        player=session.get("player", "Guest"),
+        deck=session.get("deck", "Quiz"),
         score=score,
         total=total,
         percentage=percentage,
@@ -169,7 +160,6 @@ def results():
 
 @app.route("/stats")
 def stats():
-    """Display attempts and best scores for all players."""
     progress = load_progress()
     return render_template("stats.html", progress=progress)
 
