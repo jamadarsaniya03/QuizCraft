@@ -6,6 +6,29 @@ import html
 API_URL = "https://opentdb.com/api.php"
 
 
+def convert_api_question(item):
+    """Convert one Open Trivia API result into a QuizCraft question."""
+    question_text = html.unescape(item["question"])
+    correct_answer = html.unescape(item["correct_answer"])
+
+    incorrect_answers = [
+        html.unescape(answer)
+        for answer in item["incorrect_answers"]
+    ]
+
+    choices = incorrect_answers + [correct_answer]
+    random.shuffle(choices)
+
+    correct_index = choices.index(correct_answer)
+    correct_letter = chr(65 + correct_index)
+
+    return {
+        "text": question_text,
+        "answer": correct_letter,
+        "choices": choices
+    }
+
+
 def fetch_questions(amount, difficulty=None):
     params = {
         "amount": amount,
@@ -29,30 +52,10 @@ def fetch_questions(amount, difficulty=None):
             print("No questions available. Please try again.")
             return []
 
-        questions = []
-
-        for item in data.get("results", []):
-            question_text = html.unescape(item["question"])
-            correct_answer = html.unescape(item["correct_answer"])
-
-            incorrect_answers = [
-                html.unescape(answer)
-                for answer in item["incorrect_answers"]
-            ]
-
-            choices = incorrect_answers + [correct_answer]
-            random.shuffle(choices)
-
-            correct_index = choices.index(correct_answer)
-            correct_letter = chr(65 + correct_index)
-
-            questions.append({
-                "text": question_text,
-                "answer": correct_letter,
-                "choices": choices
-            })
-
-        return questions
+        return [
+            convert_api_question(item)
+            for item in data.get("results", [])
+        ]
 
     except requests.exceptions.Timeout:
         print("Request timed out. Please try again.")
@@ -70,6 +73,7 @@ def fetch_questions(amount, difficulty=None):
     except (ValueError, KeyError, TypeError):
         print("Unexpected API response.")
         return []
+
 
 if __name__ == "__main__":
     print("Testing Open Trivia API...")
