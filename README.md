@@ -2,7 +2,7 @@
 
 QuizCraft is a Python-based quiz application developed as part of my **SkillMe Remote Python Internship**. It helps users practice quizzes through a terminal-based application and a web-based interface built using Flask.
 
-## 🚀 Features
+## Features
 
 ### Week 1 – Terminal Quiz
 - Load questions from a text file.
@@ -35,7 +35,7 @@ QuizCraft is a Python-based quiz application developed as part of my **SkillMe R
 - Added responsive CSS styling.
 - Implemented automated testing using pytest.
 
-## 🛠️ Technologies Used
+##  Technologies Used
 
 - Python
 - Flask
@@ -46,7 +46,7 @@ QuizCraft is a Python-based quiz application developed as part of my **SkillMe R
 - Pytest
 - Open Trivia Database API
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 QuizCraft/
@@ -76,7 +76,7 @@ QuizCraft/
     └── style.css
 ```
 
-## ⚙️ Installation and Setup
+##  Installation and Setup
 
 Clone the repository:
 
@@ -96,7 +96,7 @@ Install the required packages:
 pip install -r requirements.txt
 ```
 
-## ▶️ Run the Application
+##  Run the Application
 
 ### Flask Web Application
 
@@ -116,7 +116,7 @@ http://127.0.0.1:5000/
 python main.py
 ```
 
-## 🧪 Run Tests
+##  Run Tests
 
 Execute the following command:
 
@@ -133,7 +133,7 @@ python -m pytest -v
 3. Quiz deck loading.
 4. API question conversion using sample JSON data.
 
-## 📸 Screenshots
+##  Screenshots
 
 Add screenshots of the following pages:
 
@@ -143,7 +143,7 @@ Add screenshots of the following pages:
 - Results Page
 - Statistics Page
 
-## 🎓 Internship
+##  Internship
 
 **Internship:** SkillMe Remote Python Internship
 
@@ -151,7 +151,7 @@ Add screenshots of the following pages:
 
 **Developer:** Saniya Naushad Jamadar
 
-## 🔗 GitHub Repository
+##  GitHub Repository
 
 https://github.com/jamadarsaniya03/QuizCraft
 
